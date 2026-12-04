@@ -101,8 +101,10 @@ html, body {
 }
 .node-dot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .node-dot.ok::before { content: "● "; color: #b2f2bb; }
-.node-dot.err::before { content: "● "; color: #ffc9c9; }
-.node-dot.pending::before { content: "● "; color: #ffd8a8; }
+/* 不正常(沒回報 / 剛開機 / 還沒收到資料)一律紅:燈和字都紅,不再分橘紅。
+   header 是青綠底,純紅太暗看不清,用亮一點的紅 + 粗體 */
+.node-dot.err, .node-dot.pending { color: #ff8787; font-weight: 700; }
+.node-dot.err::before, .node-dot.pending::before { content: "● "; color: #ff8787; }
 /* 灰:還沒查到 / 手機自己沒網路——不是板子的問題,不用紅字 */
 .node-dot.unknown::before { content: "● "; color: rgba(255, 255, 255, 0.45); }
 .node-dot.unknown { opacity: 0.75; }
